@@ -1,0 +1,452 @@
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+body {
+    background: #0f172a;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    padding-bottom: 130px; /* 👈 SPACE FOR BET SLIP */
+}
+
+
+a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.game-box {
+    margin-top: 30px;
+    background: #020617;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    gap: 20px;
+    width: 600px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* LEFT SIDE */
+.game-left {
+    flex: 2;
+}
+
+.game-left h3 {
+    color: #22c55e;
+}
+
+.game-left input,
+.game-left button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* RIGHT SIDE (BET PANEL) */
+.game-right {
+    flex: 1;
+    background: linear-gradient(180deg, #020617, #020617);
+    border: 1px solid #22c55e;
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+}
+
+.game-right h4 {
+    color: #22c55e;
+    margin-bottom: 10px;
+}
+
+.balance {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.balance-amount {
+    font-size: 26px;
+    font-weight: bold;
+    color: #22c55e;
+    margin-bottom: 15px;
+}
+
+#betInput {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* Buttons */
+#guessBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-radius: 8px;
+    padding: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+#restartBtn {
+    margin-top: 15px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border-radius: 8px;
+    padding: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* WIN ANIMATION */
+.win-animate {
+    animation: glow 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 15px #22c55e;
+    }
+    to {
+        box-shadow: 0 0 35px #22c55e;
+    }
+}
+
+
+.game-box h3 {
+    color: #22c55e;
+}
+
+.game-box input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+.game-box button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.game-box button:hover {
+    opacity: 0.9;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#attempts {
+    color: #22c55e;
+}
+
+.win {
+    color: #22c55e;
+    font-size: 20px;
+}
+
+.win-animate {
+    animation: pop 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 10px #22c55e;
+    }
+    to {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px #22c55e;
+    }
+}
+
+#restartBtn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#restartBtn:hover {
+    opacity: 0.9;
+}
+
+#betInput {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 15px;
+}
+
+.casino-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+/* 💰 BET PANEL */
+.bet-panel {
+    background: #020617;
+    border: 2px solid #22c55e;
+    border-radius: 18px;
+    padding: 20px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(34,197,94,0.4);
+}
+
+.bet-panel h4 {
+    color: #22c55e;
+    margin-bottom: 10px;
+}
+
+.balance-label {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.balance {
+    font-size: 28px;
+    color: #22c55e;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#betInput {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+/* 🎮 GAME PANEL */
+.game-panel {
+    background: #020617;
+    padding: 25px;
+    width: 260px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+}
+
+.game-panel h3 {
+    color: #22c55e;
+}
+
+.game-panel input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+.game-panel button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: linear-gradient(135deg,#22c55e,#16a34a);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+/* 🔢 FLOATING NUMBER STICKERS - SPACED & BOUNCING */
+.number-stickers {
+    position: relative;
+    width: 150px; /* slightly wider to give space */
+    height: 300px; /* taller container for spacing */
+}
+
+.number-stickers span {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    border-radius: 50%;
+    animation: floatBounce 4s infinite ease-in-out;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* Assign spaced positions with more distance between numbers */
+.number-stickers span:nth-child(1) { 
+    top: 10px; left: 10px; 
+    background: #22c55e; animation-delay: 0s; 
+}
+.number-stickers span:nth-child(2) { 
+    top: 70px; left: 80px; 
+    background: #f97316; animation-delay: 0.8s; 
+}
+.number-stickers span:nth-child(3) { 
+    top: 140px; left: 25px; 
+    background: #3b82f6; animation-delay: 1.6s; 
+}
+.number-stickers span:nth-child(4) { 
+    top: 210px; left: 95px; 
+    background: #8b5cf6; animation-delay: 2.4s; 
+}
+.number-stickers span:nth-child(5) { 
+    top: 270px; left: 45px; 
+    background: #ec4899; animation-delay: 1.2s; 
+}
+
+/* Bounce + scale animation */
+@keyframes floatBounce {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    25% {
+        transform: translateY(-10px) scale(1.05);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-20px) scale(1.1);
+        opacity: 0.9;
+    }
+    75% {
+        transform: translateY(-10px) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+}
+
+
+
+
+/* 🟢 WIN GLOW */
+.win-animate {
+    animation: glow 0.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px #22c55e; }
+    to { box-shadow: 0 0 35px #22c55e; }
+}
+
+/* 📱 MOBILE RESPONSIVE FIX */
+@media (max-width: 768px) {
+
+    body {
+        padding-bottom: 150px; /* extra space on mobile */
+    }
+
+    body {
+        padding: 15px;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .casino-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 🔥 KEY FIX */
+    flex-wrap: wrap;
+}
+
+
+    .bet-panel,
+    .game-panel {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .number-stickers {
+        display: none; /* hide floating numbers on small screens */
+    }
+
+    input,
+    button {
+        font-size: 16px;
+    }
+}
+
+/* 💳 BET SLIP PANEL */
+.bet-slip-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #020617;
+    border-top: 2px solid #22c55e;
+    padding: 15px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+    text-align: center;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+
+.bet-slip-container h4 {
+    color: #22c55e;
+    margin: 0 0 10px 0;
+}
+
+#betList {
+    list-style: none;
+    padding: 0;
+    max-height: 100px;
+    overflow-y: auto;
+    color: #e5e7eb;
+    margin-bottom: 10px;
+}
+
+.bet-slip-container button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.bet-slip-container button:hover {
+    opacity: 0.9;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .bet-slip-container {
+        padding: 10px;
+        bottom: 0;
+    }
+}

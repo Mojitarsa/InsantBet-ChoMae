@@ -1,0 +1,113 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<h2>Welcome to Instant Bet, <?php echo $_SESSION['username']; ?> 🎉</h2>
+<a href="logout.php">Logout</a>
+
+<hr>
+
+<div class="casino-container">
+
+    <!-- 💰 BET SIDE -->
+    <div class="bet-panel">
+        <h4>💰 Bet</h4>
+
+        <!-- ✅ USER SETS STARTING BALANCE -->
+        <input 
+            type="number" 
+            id="startBalanceInput" 
+            placeholder="Enter starting balance"
+            min="1"
+        >
+        <button onclick="setBalance()">Set Balance</button>
+
+        <p class="balance-label">Balance</p>
+        <div class="balance">R<span id="balance">0.00</span></div>
+
+        <!-- BET INPUT -->
+        <input 
+            type="number" 
+            id="betInput" 
+            min="1" 
+            placeholder="Enter Bet (R1+)"
+            disabled
+        >
+    </div>
+
+    <!-- 🔊 SOUNDS -->
+    <audio id="bgMusic" loop>
+        <source src="music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="winSound">
+        <source src="music/win.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="loseSound">
+        <source src="music/lose.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 🎮 GAME CENTER -->
+    <div class="game-panel" id="gameBox">
+        <h3>🎲 Guess the Lucky Number</h3>
+
+        <p>Guess between <b>1 & 100</b></p>
+        <p>Play: <span id="triesLeft">1</span></p>
+
+        <input 
+            type="number" 
+            id="guessInput" 
+            placeholder="Lucky number"
+            disabled
+        >
+
+        <button onclick="addToBetSlip()">➕ Add to Bet Slip</button>
+
+        <!-- ✅ FIXED BUTTON -->
+        <button id="guessBtn" onclick="checkGuess()" disabled>
+            Guess
+        </button>
+
+        <p id="message"></p>
+
+        <button id="restartBtn" onclick="restartGame()" style="display:none;">
+            🔄 Restart
+        </button>
+    </div>
+
+    <!-- 🔢 FLOATING NUMBERS -->
+    <div class="number-stickers">
+        <span>7</span>
+        <span>21</span>
+        <span>33</span>
+        <span>50</span>
+        <span>9</span>
+        
+    </div>
+
+</div>
+
+<!-- 📝 BET SLIP -->
+<div id="betSlip" class="bet-slip-container">
+    <h4>🧾 Bet Slip</h4>
+    <ul id="betList">
+        <li>No bets added</li>
+    </ul>
+    <p>Total Stake: R<span id="totalStake">0.00</span></p>
+    <button onclick="placeBets()">Place Bet</button>
+</div>
+
+
+<script src="game.js"></script>
+</body>
+</html>
